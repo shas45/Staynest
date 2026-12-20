@@ -1,12 +1,12 @@
 const express = require('express');
 const router = express.Router();
-const multer = require("multer");
-const upload = multer('./uploads');
 const Listing = require('../models/listing.js');
 const wrapAsync = require("../utils/wrapAsync.js");
 const { isLoggedIn, isOwner, validateListing } = require("../middlewares/middleware.js");
 
 const listingController = require("../controllers/listings.js")
+
+const upload = require("../config/multer.js");
 
 
 
@@ -16,7 +16,9 @@ router.get('/',
     wrapAsync(listingController.index));
 
 // new route
-router.get("/new",isLoggedIn, listingController.renderNewForm);
+router.get("/new",
+    isLoggedIn,
+    listingController.renderNewForm);
 
 
 // show route to display a single listing
@@ -24,21 +26,34 @@ router.get("/:id",
     wrapAsync(listingController.showlistings));
 
 
-// create route
-router.post("/", isLoggedIn, validateListing, 
-    wrapAsync(listingController.createListing ));
+ 
+// Create route
+router.post(
+    "/",
+    isLoggedIn,
+    upload.single("listing[image]"),
+    validateListing,
+    wrapAsync(listingController.createListing)
+);
 
 // Edit route
-router.get("/:id/edit", isLoggedIn, isOwner,
+router.get("/:id/edit",
+    isLoggedIn,
+    isOwner,
     wrapAsync(listingController.editListing));
 
 
 // update route
-router.put("/:id",isLoggedIn,isOwner, validateListing,
+router.put("/:id",
+    isLoggedIn,
+    isOwner,
+     validateListing,
     wrapAsync(listingController.updateListing));
 
 // Delete route
-router.delete("/:id", isLoggedIn, isOwner,
+router.delete("/:id",
+    isLoggedIn,
+    isOwner,
     wrapAsync(listingController.deleteListing));
 
 
