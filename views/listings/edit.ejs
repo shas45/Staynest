@@ -3,7 +3,13 @@
     <div class="row mt-4 mb-4">
         <div class="col-md-6 offset-md-3">
     <h3>Edit Listing</h3>
-    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation">
+
+    <form method="POST" 
+    action="/listings/<%= listing._id %>?_method=PUT"
+    novalidate 
+    class="needs-validation"
+    enctype="multipart/form-data"
+    >
         <div class="mb-3">
             <label for="title" class="form-label">Title:</label>
             <input type="text" id="title" name="listing[title]" class="form-control" value="<%= listing.title %>" required>
@@ -13,11 +19,19 @@
             <label for="description" class="form-label">Description:</label>
             <textarea id="description" name="listing[description]" class="form-control" required><%= listing.description %></textarea>
             <div class="invalid-feedback">Please enter a short description</div>
-        </div><br>
+        </div>
         <div class="mb-3">
-            <label for="image" class="form-label">Image URL:</label>
-            <input type="text" id="image" name="listing[image]" class="form-control" required value="<%= listing.image %>">
-            <div class="invalid-feedback">Please enter a valid image url</div>
+            original listing image<br>
+            <img src="<%= listing.image.url %>" height="120" width="200">
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label">Upload new Image</label>
+            <input
+            type="file" id="image"
+            name="listing[image]"
+            class="form-control"
+            >
+            
         </div><br>
 
         <div class="row">

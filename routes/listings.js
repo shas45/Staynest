@@ -47,7 +47,8 @@ router.get("/:id/edit",
 router.put("/:id",
     isLoggedIn,
     isOwner,
-     validateListing,
+    upload.single("listing[image]"),
+    validateListing,
     wrapAsync(listingController.updateListing));
 
 // Delete route
