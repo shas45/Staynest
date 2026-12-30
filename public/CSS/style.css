@@ -110,3 +110,11 @@ body{
     gap: 0.8rem;
 }
 
+
+
+/* MAP */
+
+#map {
+    height: 250px;
+    width: 100%;
+}

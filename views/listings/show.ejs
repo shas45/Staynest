@@ -1,4 +1,5 @@
 <% layout('/layouts/boilerplate.ejs') -%>
+  
  
 
     <div class="row mt-4 mb-4">
@@ -12,9 +13,9 @@
   <div class="card-body">
     <p class="card-text">Owned by <i><%= listing.owner.username %></i></p>
         
-        <p class="card-text"><%= listing.description %></p>  <br>
-        <p class="card-text">&#8377; <%= listing.price.toLocaleString('en-IN') %></p> <br>
-        <p class="card-text"><%= listing.location %></p> <br>
+        <p class="card-text"><%= listing.description %></p>
+        <p class="card-text">&#8377; <%= listing.price.toLocaleString('en-IN') %></p>
+        <p class="card-text"><%= listing.location %></p>
         <p class="card-text"><%= listing.country %> </p>
   </div>
 
@@ -81,8 +82,23 @@
      </div>
          <% } %>
     </div>
+
     </div>
+
+      <div class="col-8 offset-3 mb-3">
+
+          <h3>Where you will be</h3>
+
+    <div
+        id="map"
+        data-map-token="<%= process.env.MAP_TOKEN %>"
+        data-coordinates='<%= JSON.stringify(listing.geometry.coordinates) %>'>
+    </div>
+
+      </div>
+
     </div>
      
-     
+
+<script src="/js/map.js"></script>
  
