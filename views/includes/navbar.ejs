@@ -1,34 +1,85 @@
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-  <div class="container-fluid">
 
-    <a class="navbar-brand" href="/listings">
-        <i class="fa-regular fa-compass">Staynest</i>
-    </a>
-     
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" >
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav offset-1">
-        <a class="nav-link" href="/listings">Explore</a>
-        <a class="nav-link" href="/listings/new">Add new listings</a>
-       
-      </div>
+<nav class="navbar navbar-expand-lg staynest-navbar sticky-top">
+    <div class="container">
 
-    <div class="navbar-nav offset-6">
-        
-        <a class="nav-link" href="/host">Become a host</a>
+        <!-- Brand -->
+        <a class="navbar-brand staynest-brand" href="/listings">
+            <i class="fa-regular fa-compass"></i>
+            <span>StayNest</span>
+        </a>
 
-        <% if(!currUser) { %>
-        <a class="nav-link" href="/signup">SignUp</a>
-        <a class="nav-link" href="/login">Login</a>
-        <% } %>
+        <!-- Mobile Toggle -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
 
-        <% if(currUser) { %>
-        <a class="nav-link" href="/logout">Logout</a>
-        <% } %>
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-       </div>
-      </div>
-  </div>
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- Left Links -->
+            <div class="navbar-nav me-auto ms-lg-5">
+                <a class="nav-link staynest-link" href="/listings">
+                    Explore stays
+                </a>
+            </div>
+
+              <!-- Search Bar -->
+            <form class="navbar-search mx-lg-auto"
+                action="/listings/search"
+                method="GET">
+
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="Search destinations..."
+                    aria-label="Search listings">
+
+                <button type="submit" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </form>
+
+            <!-- Right Links -->
+            <div class="navbar-nav staynest-right-nav">
+
+                <% if(currUser) { %>
+
+                    <a class="nav-link add-listing-link" href="/listings/new">
+                        <i class="fa-solid fa-plus"></i>
+                        Add your listing
+                    </a>
+
+                    <a class="nav-link logout-btn" href="/logout">
+                        Logout
+                    </a>
+
+                <% } else { %>
+
+                    <a class="nav-link add-listing-link" href="/listings/new">
+                        Add your listing
+                    </a>
+
+                    <a class="nav-link login-btn" href="/login">
+                        Login
+                    </a>
+
+                    <a class="nav-link signup-btn" href="/signup">
+                        Sign up
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+    </div>
 </nav>

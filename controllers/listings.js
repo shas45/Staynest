@@ -98,3 +98,24 @@ module.exports.deleteListing = async (req, res) => {
      req.flash("success", "Listing Deleted!");
     res.redirect("/listings");
 }
+
+
+
+module.exports.searchListing = async (req, res) => {
+    let text = req.query.search?.trim();
+
+    if(!text) {
+        return res.redirect("/listings");
+    }
+
+    let allListings = await Listing.find({
+        $or: [
+            { title: { $regex: text, $options: "i" } },
+            { location: { $regex: text, $options: "i" } },
+            { country: { $regex: text, $options: "i" } }
+        ]
+    });
+    
+    res.render("listings/index.ejs", {allListings});
+
+}

@@ -15,6 +15,10 @@ const upload = require("../config/multer.js");
 router.get('/',
     wrapAsync(listingController.index));
 
+// search route
+router.get("/search", 
+    wrapAsync(listingController.searchListing));    
+
 // new route
 router.get("/new",
     isLoggedIn,
@@ -56,6 +60,8 @@ router.delete("/:id",
     isLoggedIn,
     isOwner,
     wrapAsync(listingController.deleteListing));
+
+
 
 
 module.exports = router;

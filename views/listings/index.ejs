@@ -1,22 +1,191 @@
+
 <% layout('/layouts/boilerplate.ejs') -%>
 
-    <h3 mt-3>All Listings</h3>
+<style>
 
-    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
-    <% for(let listing of allListings) { %> 
-        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
-    <div class="card col listing-card" >
-  <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem;">
-  <div class="card-img-overlay"></div>
-  <div class="card-body">
-    <p class="card-text">
-       <b> <%= listing.title %> </b><br>
-        &#8377; <%= listing.price.toLocaleString('en-IN') %> / night
-    </p>
-  </div>
-</div>
-</a>
-<% } %>
+/* =================================
+   STAYNEST CATEGORY FILTERS
+================================= */
+
+#filters {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    overflow-x: auto;
+    padding: 15px 0;
+    margin: 10px 0 25px;
+    scrollbar-width: none;
+}
+
+#filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter {
+    min-width: 70px;
+    text-align: center;
+    opacity: 0.65;
+    cursor: pointer;
+    padding-bottom: 10px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.filter i {
+    font-size: 1.4rem;
+    margin-bottom: 9px;
+}
+
+.filter p {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.filter:hover {
+    opacity: 1;
+    color: #fe424d;
+    border-bottom-color: #fe424d;
+}
+
+.filter.active {
+    opacity: 1;
+    color: #fe424d;
+    border-bottom-color: #fe424d;
+}
+
+@media (max-width: 576px) {
+    #filters {
+        gap: 25px;
+    }
+}
+
+</style>
+
+
+<div id="filters">
+
+    <div class="filter active">
+        <i class="fa-solid fa-fire"></i>
+        <p>Trending</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-bed"></i>
+        <p>Rooms</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-mountain"></i>
+        <p>Mountains</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-umbrella-beach"></i>
+        <p>Beach</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-tree"></i>
+        <p>Countryside</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-campground"></i>
+        <p>Camping</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-chess-rook"></i>
+        <p>Castles</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-water"></i>
+        <p>Lakefront</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-city"></i>
+        <p>City stays</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-house"></i>
+        <p>Cabins</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-tree-city"></i>
+        <p>Tropical</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-crown"></i>
+        <p>Luxury</p>
+    </div>
 
 </div>
- 
+
+<div class="container listing-container">
+
+    <div class="listings-header">
+        <div>
+            <h2>Explore stays</h2>
+            <p>Find your perfect place for your next trip.</p>
+        </div>
+        <span class="listing-count">
+            <%= allListings.length %> stays
+        </span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+
+        <% for(let listing of allListings) { %>
+
+            <div class="col">
+                <a href="/listings/<%= listing._id %>"
+                   class="listing-link">
+
+                    <div class="card listing-card">
+
+                        <div class="listing-image-wrapper">
+                            <img
+                                src="<%= listing.image.url %>"
+                                class="card-img-top listing-image"
+                                alt="<%= listing.title %>"
+                                loading="lazy"
+                            >
+
+                            <span class="listing-badge">
+                                StayNest
+                            </span>
+                        </div>
+
+                        <div class="card-body listing-card-body">
+
+                            <h5 class="listing-title">
+                                <%= listing.title %>
+                            </h5>
+
+                            <div class="listing-price">
+                                <span>
+                                    &#8377; <%= listing.price.toLocaleString('en-IN') %>
+                                </span>
+                                <span class="price-unit">/ night</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </a>
+            </div>
+
+        <% } %>
+
+    </div>
+
+</div>
+

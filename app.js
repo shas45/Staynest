@@ -58,10 +58,6 @@ app.use((req, res, next) => {
     next();
 });
 
-// Home route
-app.get("/", (req, res) => {
-    res.send("Hello! This is StayNest. Please move to all listings.");
-});
 
 // Routes
 app.use("/listings", listingRouter);
